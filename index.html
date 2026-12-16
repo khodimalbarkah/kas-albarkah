@@ -51,11 +51,17 @@
       font-size: 0.85rem;
       font-family: inherit;
     }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-lang { background: #fff; color: var(--primary); }
     .btn-pin { background: #fde047; color: #1e293b; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-print { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-cam { background: #0f766e; color: #fff; }
+    .btn-gal { background: #1d4ed8; color: #fff; }
+    .btn-ai { background: #6d28d9; color: #fff; }
+    .btn-del { background: #fee2e2; color: #991b1b; }
+
     .grid-kpi {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -73,6 +79,52 @@
     .kpi-val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
     .val-in { color: #15803d; }
     .val-out { color: var(--danger); }
+
+    /* Kotak Upload & Scan AI di Posisi Pertama */
+    .nota-upload-box {
+      background: #f0fdf4;
+      border: 1.5px dashed #86efac;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .nota-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .nota-preview-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #bbf7d0;
+    }
+    .nota-preview-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .scan-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    .scan-status.info { display: block; background: #e0f2fe; color: #075985; }
+    .scan-status.ok   { display: block; background: #dcfce7; color: #166534; }
+    .scan-status.warn { display: block; background: #fef3c7; color: #92400e; }
+    .scan-status.err  { display: block; background: #fee2e2; color: #991b1b; }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -87,6 +139,11 @@
       font-family: inherit;
       font-size: 0.9rem;
       background: #fff;
+    }
+    .ai-filled {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+      transition: background 0.4s;
     }
     .filter-bar {
       display: flex;
@@ -163,6 +220,35 @@
   <div class="card no-print hidden" id="adminCard">
     <h3 style="margin-top:0" id="t_form_title">Input Transaksi Baru</h3>
     <form id="txForm" onsubmit="submitTx(event)">
+
+      <!-- LANGKAH 1: UPLOAD NOTA (KAMERA / GALERI) + AUTO-SCAN AI -->
+      <div class="nota-upload-box">
+        <label id="t_lbl_nota" style="color:#14532d; font-size:0.85rem;">
+          1. Upload Bukti Nota (Otomatis Dibaca AI untuk Mengisi Kolom)
+        </label>
+        <input type="file" id="fCamera" accept="image/*" capture="environment" class="hidden" onchange="handleNotaSelected(this)" />
+        <input type="file" id="fGallery" accept="image/*" class="hidden" onchange="handleNotaSelected(this)" />
+
+        <div class="nota-actions">
+          <button type="button" class="btn-cam" id="btnCam" onclick="document.getElementById('fCamera').click()">📷 Ambil dari Kamera</button>
+          <button type="button" class="btn-gal" id="btnGal" onclick="document.getElementById('fGallery').click()">🖼️ Pilih dari Galeri</button>
+        </div>
+
+        <div id="notaPreviewWrap" class="nota-preview-wrap hidden">
+          <img id="notaPreviewImg" class="nota-preview-img" alt="Preview Nota" />
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <small id="notaFileName" style="color:#475569; font-weight:600;"></small>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-ai" id="btnRescan" onclick="scanCurrentNota()">✨ Scan Ulang AI</button>
+              <button type="button" class="btn-del" id="btnRemoveNota" onclick="clearNota()">❌ Hapus Foto</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="scanStatus" class="scan-status"></div>
+      </div>
+
+      <!-- LANGKAH 2: KOLOM DATA (TERISI OTOMATIS / BISA EDIT MANUAL) -->
       <div class="form-grid">
         <div>
           <label id="t_lbl_date">Tanggal</label>
@@ -191,16 +277,13 @@
           <label id="t_lbl_party">Sumber / Penerima</label>
           <input type="text" id="fParty" />
         </div>
-        <div>
-          <label id="t_lbl_nota">Foto / Upload Nota (Kamera HP)</label>
-          <input type="file" id="fFile" accept="image/*" capture="environment" />
-        </div>
-        <div>
+        <div style="grid-column: 1 / -1;">
           <label id="t_lbl_note">Keterangan Tambahan</label>
           <input type="text" id="fNote" />
         </div>
       </div>
-      <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+
+      <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <button type="submit" class="btn-primary" id="btnSubmit">Simpan Transaksi</button>
         <span id="statusMsg"></span>
       </div>
@@ -252,7 +335,7 @@
 
     <div class="print-only" style="margin-top:28px; text-align:end;">
       <p id="t_sign_city">Cianjur, .............................. 2026</p>
-      <p id="t_sign_role" style="margin-bottom:50px;">Pimpinan Pondok Pesantren Al-Barkah</p>
+      <p id="t_sign_role" style="margin-bottom:50px;">Khodim Pondok Pesantren Al-Barkah</p>
       <p><strong>Bagus Haziratul Qodsiyah, S.Pd., M.A.</strong></p>
     </div>
   </div>
@@ -264,6 +347,7 @@
   let lang = 'id';
   let adminPin = sessionStorage.getItem('albarkah_pin') || '';
   let allRows = [];
+  let currentImageBase64 = '';
 
   const CATEGORIES = {
     dana_yayasan: { id: 'Dana Yayasan', ar: 'تمويل المؤسسة' },
@@ -286,18 +370,27 @@
       btnPrint: "🖨️ Cetak / Simpan PDF",
       kpiIn: "Total Pemasukan", kpiOut: "Total Pengeluaran", kpiBal: "Saldo Kas", kpiCnt: "Jumlah Transaksi",
       formTitle: "Input Transaksi Baru",
+      lblNota: "1. Upload Bukti Nota (Otomatis Dibaca AI untuk Mengisi Kolom)",
+      btnCam: "📷 Ambil dari Kamera",
+      btnGal: "🖼️ Pilih dari Galeri",
+      btnRescan: "✨ Scan Ulang AI",
+      btnRemoveNota: "❌ Hapus Foto",
       lblDate: "Tanggal", lblType: "Jenis Transaksi", lblCat: "Kategori", lblAmount: "Nominal (Rp)",
-      lblDesc: "Uraian Item / Keperluan", lblParty: "Sumber / Penerima",
-      lblNota: "Foto / Upload Nota (Kamera HP)", lblNote: "Keterangan Tambahan",
+      lblDesc: "Uraian Item / Keperluan", lblParty: "Sumber / Penerima", lblNote: "Keterangan Tambahan",
       btnSubmit: "Simpan Transaksi",
       from: "Dari Tanggal", to: "Sampai Tanggal", ftype: "Filter Jenis",
-      all: "Semua", masuk: "Pemasukan", keluar: "Pengeluaran", refresh: "🔄 Muat Ulang Data",
+      all: "Semua", masuk: "Pemasukan", keluar: "Pengeluaran",
+      refresh: "🔄 Muat Ulang Data", loading: "⏳ Memuat data...",
       thDate: "Tanggal", thType: "Jenis", thCat: "Kategori", thDesc: "Uraian",
       thParty: "Sumber/Penerima", thIn: "Pemasukan", thOut: "Pengeluaran", thBal: "Saldo", thNota: "Nota",
       viewNota: "Lihat Nota", noNota: "-",
-      signCity: "Cianjur, .............................. 2026", signRole: "Pimpinan Pondok Pesantren Al-Barkah",
-      askPin: "Masukkan PIN Pengurus:", saving: "Mengunggah data & foto nota...",
-      saved: "✅ Tersimpan ke Google Sheets & Drive!", err: "❌ Gagal: ", empty: "Belum ada data."
+      signCity: "Cianjur, .............................. 2026", signRole: "Khodim Pondok Pesantren Al-Barkah",
+      askPin: "Masukkan PIN Pengurus:", saving: "⏳ Mengunggah data & foto nota...",
+      saved: "✅ Tersimpan ke Google Sheets & Drive!", err: "❌ Gagal: ", empty: "Belum ada data.",
+      scanning: "⏳ AI sedang membaca foto nota...",
+      scanOk: "✅ Nota berhasil dibaca AI. Silakan periksa lalu klik Simpan.",
+      scanPartial: "⚠️ Foto kurang jelas, hanya sebagian kolom terisi. Silakan lengkapi secara manual.",
+      scanFail: "❌ Gagal membaca nota otomatis. Foto tetap tersimpan—silakan isi kolom secara manual."
     },
     ar: {
       title: "معهد البركة — دفتر الصندوق التشغيلي",
@@ -308,18 +401,27 @@
       btnPrint: "🖨️ طباعة / حفظ PDF",
       kpiIn: "إجمالي الإيرادات", kpiOut: "إجمالي المصروفات", kpiBal: "الرصيد المتاح", kpiCnt: "عدد المعاملات",
       formTitle: "إضافة معاملة جديدة",
+      lblNota: "١. رفع صورة الفاتورة (يقرأها الذكاء الاصطناعي تلقائياً لملء الحقول)",
+      btnCam: "📷 التقاط بالكاميرا",
+      btnGal: "🖼️ اختيار من المعرض",
+      btnRescan: "✨ إعادة الفحص بالذكاء",
+      btnRemoveNota: "❌ حذف الصورة",
       lblDate: "التاريخ", lblType: "نوع المعاملة", lblCat: "الفئة", lblAmount: "المبلغ (روبية)",
-      lblDesc: "البيان / التفاصيل", lblParty: "المصدر / المستلم",
-      lblNota: "تصوير / رفع الفاتورة", lblNote: "ملاحظات إضافية",
+      lblDesc: "البيان / التفاصيل", lblParty: "المصدر / المستلم", lblNote: "ملاحظات إضافية",
       btnSubmit: "حفظ المعاملة",
       from: "من تاريخ", to: "إلى تاريخ", ftype: "تصفية النوع",
-      all: "الكل", masuk: "إيراد", keluar: "مصروف", refresh: "🔄 تحديث البيانات",
+      all: "الكل", masuk: "إيراد", keluar: "مصروف",
+      refresh: "🔄 تحديث البيانات", loading: "⏳ جاري التحميل...",
       thDate: "التاريخ", thType: "النوع", thCat: "الفئة", thDesc: "البيان",
       thParty: "المصدر/المستلم", thIn: "إيراد", thOut: "مصروف", thBal: "الرصيد", thNota: "الفاتورة",
       viewNota: "عرض الفاتورة", noNota: "-",
-      signCity: "تشانجور، .............................. 2026", signRole: "مدير معهد البركة الإسلامي",
-      askPin: "أدخل رمز الإدارة (PIN):", saving: "جاري رفع البيانات والفاتورة...",
-      saved: "✅ تم الحفظ في Google Sheets و Drive!", err: "❌ خطأ: ", empty: "لا توجد بيانات بعد."
+      signCity: "تشانجور، .............................. 2026", signRole: "خادم معهد البركة الإسلامي",
+      askPin: "أدخل رمز الإدارة (PIN):", saving: "⏳ جاري رفع البيانات والفاتورة...",
+      saved: "✅ تم الحفظ في Google Sheets و Drive!", err: "❌ خطأ: ", empty: "لا توجد بيانات بعد.",
+      scanning: "⏳ يقوم الذكاء الاصطناعي بقراءة الفاتورة...",
+      scanOk: "✅ تمت قراءة الفاتورة بنجاح. يرجى المراجعة ثم الحفظ.",
+      scanPartial: "⚠️ الصورة غير واضحة تماماً، تم ملء بعض الحقول فقط. يرجى الإكمال يدوياً.",
+      scanFail: "❌ تعذر القراءة التلقائية. الصورة محفوظة—يرجى ملء الحقول يدوياً."
     }
   };
 
@@ -337,13 +439,17 @@
     document.getElementById('t_kpi_bal').textContent = t.kpiBal;
     document.getElementById('t_kpi_cnt').textContent = t.kpiCnt;
     document.getElementById('t_form_title').textContent = t.formTitle;
+    document.getElementById('t_lbl_nota').textContent = t.lblNota;
+    document.getElementById('btnCam').textContent = t.btnCam;
+    document.getElementById('btnGal').textContent = t.btnGal;
+    document.getElementById('btnRescan').textContent = t.btnRescan;
+    document.getElementById('btnRemoveNota').textContent = t.btnRemoveNota;
     document.getElementById('t_lbl_date').textContent = t.lblDate;
     document.getElementById('t_lbl_type').textContent = t.lblType;
     document.getElementById('t_lbl_cat').textContent = t.lblCat;
     document.getElementById('t_lbl_amount').textContent = t.lblAmount;
     document.getElementById('t_lbl_desc').textContent = t.lblDesc;
     document.getElementById('t_lbl_party').textContent = t.lblParty;
-    document.getElementById('t_lbl_nota').textContent = t.lblNota;
     document.getElementById('t_lbl_note').textContent = t.lblNote;
     document.getElementById('btnSubmit').textContent = t.btnSubmit;
     document.getElementById('optIn').textContent = t.masuk;
@@ -402,12 +508,149 @@
     return 'Rp' + Number(n || 0).toLocaleString('id-ID');
   }
 
+  function setScanStatus(type, msg) {
+    const el = document.getElementById('scanStatus');
+    if (!msg) { el.className = 'scan-status'; el.textContent = ''; return; }
+    el.className = 'scan-status ' + type;
+    el.textContent = msg;
+  }
+
+  function clearHighlights() {
+    ['fDate', 'fType', 'fCat', 'fAmount', 'fDesc', 'fParty', 'fNote'].forEach(id => {
+      document.getElementById(id).classList.remove('ai-filled');
+    });
+  }
+
+  function highlightField(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('ai-filled');
+  }
+
+  function clearNota() {
+    currentImageBase64 = '';
+    document.getElementById('fCamera').value = '';
+    document.getElementById('fGallery').value = '';
+    document.getElementById('notaPreviewWrap').classList.add('hidden');
+    document.getElementById('notaPreviewImg').src = '';
+    document.getElementById('notaFileName').textContent = '';
+    setScanStatus('', '');
+    clearHighlights();
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1280;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          resolve({ base64: dataUrl.split(',')[1], dataUrl });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Dipicu otomatis saat foto dipilih dari Kamera maupun Galeri
+  async function handleNotaSelected(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+
+    const compressed = await compressImage(file);
+    currentImageBase64 = compressed.base64;
+
+    document.getElementById('notaPreviewImg').src = compressed.dataUrl;
+    document.getElementById('notaFileName').textContent = file.name || 'Nota.jpg';
+    document.getElementById('notaPreviewWrap').classList.remove('hidden');
+
+    // Langsung jalankan scan AI
+    await scanCurrentNota();
+  }
+
+  async function scanCurrentNota() {
+    if (!currentImageBase64) return;
+    const t = TEXT[lang];
+    const btnRescan = document.getElementById('btnRescan');
+    btnRescan.disabled = true;
+    clearHighlights();
+    setScanStatus('info', t.scanning);
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'scan_nota',
+          pin: adminPin,
+          imageBase64: currentImageBase64
+        })
+      });
+      const json = await res.json();
+
+      if (json.status === 'ok' && json.result) {
+        const r = json.result;
+        let filledCount = 0;
+
+        if (r.tanggal && /^\d{4}-\d{2}-\d{2}$/.test(r.tanggal)) {
+          document.getElementById('fDate').value = r.tanggal;
+          highlightField('fDate'); filledCount++;
+        }
+        if (r.jenis === 'MASUK' || r.jenis === 'KELUAR') {
+          document.getElementById('fType').value = r.jenis;
+          highlightField('fType'); filledCount++;
+        }
+        if (r.kategori && CATEGORIES[r.kategori]) {
+          document.getElementById('fCat').value = r.kategori;
+          highlightField('fCat'); filledCount++;
+        }
+        const cleanNom = String(r.nominal || '').replace(/[^\d]/g, '');
+        if (cleanNom) {
+          document.getElementById('fAmount').value = cleanNom;
+          highlightField('fAmount'); filledCount++;
+        }
+        if (r.uraian) {
+          document.getElementById('fDesc').value = r.uraian;
+          highlightField('fDesc'); filledCount++;
+        }
+        if (r.pihak) {
+          document.getElementById('fParty').value = r.pihak;
+          highlightField('fParty'); filledCount++;
+        }
+        if (r.keterangan) {
+          document.getElementById('fNote').value = r.keterangan;
+          highlightField('fNote'); filledCount++;
+        }
+
+        const modelInfo = r.model_used ? ` [${r.model_used}]` : '';
+        if (r.jelas === false || filledCount < 4) {
+          const extra = r.catatan_ai ? ` (${r.catatan_ai})` : '';
+          setScanStatus('warn', t.scanPartial + extra + modelInfo);
+        } else {
+          setScanStatus('ok', t.scanOk + modelInfo);
+        }
+      } else {
+        setScanStatus('err', t.scanFail + ' (' + (json.message || 'Error') + ')');
+      }
+    } catch (e) {
+      setScanStatus('err', t.scanFail + ' (' + e.message + ')');
+    } finally {
+      btnRescan.disabled = false;
+    }
+  }
+
   async function loadData() {
     if (!APPS_SCRIPT_URL) return;
     const btn = document.getElementById('btnRefresh');
     const t = TEXT[lang];
     btn.disabled = true;
-    btn.textContent = lang === 'ar' ? '⏳ جاري التحميل...' : '⏳ Memuat data...';
+    btn.textContent = t.loading;
 
     try {
       const res = await fetch(APPS_SCRIPT_URL);
@@ -423,7 +666,7 @@
       alert(t.err + e.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = t.refresh;
+      btn.textContent = TEXT[lang].refresh;
     }
   }
 
@@ -488,27 +731,6 @@
     document.getElementById('kpiCnt').textContent = count;
   }
 
-  function compressImage(file) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 1200;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
-          resolve(dataUrl.split(',')[1]);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
   async function submitTx(e) {
     e.preventDefault();
     const t = TEXT[lang];
@@ -518,13 +740,8 @@
     btn.disabled = true;
 
     try {
-      const fileInput = document.getElementById('fFile');
-      let imageBase64 = '';
-      if (fileInput.files && fileInput.files[0]) {
-        imageBase64 = await compressImage(fileInput.files[0]);
-      }
-
       const payload = {
+        action: 'save',
         pin: adminPin,
         tanggal: document.getElementById('fDate').value,
         jenis: document.getElementById('fType').value,
@@ -533,7 +750,7 @@
         pihak: document.getElementById('fParty').value,
         nominal: document.getElementById('fAmount').value,
         keterangan: document.getElementById('fNote').value,
-        imageBase64: imageBase64
+        imageBase64: currentImageBase64
       };
 
       const res = await fetch(APPS_SCRIPT_URL, {
@@ -545,6 +762,7 @@
       if (json.status === 'ok') {
         msg.textContent = t.saved;
         document.getElementById('txForm').reset();
+        clearNota();
         document.getElementById('fDate').valueAsDate = new Date();
         await loadData();
       } else {
