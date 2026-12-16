@@ -546,7 +546,7 @@
 </div>
 
 <script>
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbAIb3AF33XuoWX-q2IuYnFqv7Q_CZFuQbmfKzIJUKIBOFgWmUvbRc7CimyukYpuXBMw/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKGCxsGAtkKBGvFm1T47ANuzIGre-IFaQUYzo_YPa3PwAr2Sk2xpPtjBfX6tya-YyiBA/exec';
 
   let lang = 'id';
   let currentUser = null;
@@ -860,9 +860,10 @@
           const statusBadge = isAktif
             ? `<span class="badge badge-in">AKTIF</span>`
             : `<span class="badge badge-out">NONAKTIF</span>`;
-          const toggleBtn = a.id === currentUser.id
+         const toggleBtn = a.id === currentUser.id
             ? ''
-            : `<button type="button" class="btn-outline btn-sm" onclick="toggleAccStatus('${esc(a.id)}')">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`;
+            : `<button type="button" class="btn-outline btn-sm" onclick="toggleAccStatus('${esc(a.id)}')">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button> ` +
+              `<button type="button" class="btn-del btn-sm" onclick="deleteAccount('${esc(a.id)}','${esc(a.nama)}')">🗑️ Hapus</button>`;
           return `
             <tr>
               <td><strong>${esc(a.divisi)}</strong><br><small style="color:#64748b">Tab: ${esc(a.sheetName)}</small></td>
@@ -973,6 +974,29 @@
     } catch (e) { alert('❌ ' + e.message); }
   }
 
+  async function deleteAccount(targetId, nama) {
+    if (!confirm(`Hapus permanen akun "${nama}"?\n(Catatan: Data transaksi di Google Sheets tetap aman sebagai arsip.)`)) return;
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_delete_account',
+          loginId: currentUser.loginId,
+          password: currentUser.password,
+          targetId
+        })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        await loadAccounts();
+        await loadData(activeSheet);
+      } else {
+        alert('❌ ' + json.message);
+      }
+    } catch (e) { alert('❌ ' + e.message); }
+  }
+  
   async function resetAccPass(targetId, nama, username, email, divisi) {
     const input = prompt(`Masukkan password baru untuk ${nama}\n(atau KOSONGKAN lalu klik OK agar dibuatkan otomatis oleh sistem):`);
     if (input === null) return;
