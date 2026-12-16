@@ -64,7 +64,6 @@
     .btn-del { background: #fee2e2; color: #991b1b; }
     .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
 
-    /* Bar Pilihan Divisi (Publik Tanpa Login) */
     .div-bar {
       background: #ffffff;
       border: 1px solid #bbf7d0;
@@ -248,7 +247,6 @@
     .print-only { display: none; }
     #statusMsg { font-size: 0.85rem; font-weight: 600; }
 
-    /* Modal Login */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -286,7 +284,7 @@
   <header>
     <div>
       <h1 id="t_title">Ma'had Al-Barkah — Buku Kas Operasional</h1>
-      <p id="t_subtitle">Laporan Keuangan Harian &amp; Arsip Nota Digital</p>
+      <p id="t_subtitle">Laporan Keuangan Multi-Divisi &amp; Arsip Nota Digital</p>
       <p class="print-only" id="printDivSubtitle" style="font-weight:700; margin-top:4px;"></p>
     </div>
     <div class="toolbar no-print">
@@ -297,7 +295,6 @@
     </div>
   </header>
 
-  <!-- PILIH DIVISI / BUKU KAS (PUBLIK, TANPA LOGIN) -->
   <div class="div-bar no-print">
     <div class="div-selector-wrap">
       <strong id="t_pick_div" style="color:#14532d; font-size:0.88rem;">📂 Pilih Divisi Keuangan:</strong>
@@ -306,7 +303,6 @@
     <div id="userStatusPill" class="user-pill hidden"></div>
   </div>
 
-  <!-- KPI RINGKASAN -->
   <div class="grid-kpi">
     <div class="card kpi-card">
       <div class="kpi-label" id="t_kpi_in">Total Pemasukan</div>
@@ -326,7 +322,6 @@
     </div>
   </div>
 
-  <!-- PANEL KHUSUS ADMIN: KELOLA AKUN BENDAHARA & DIVISI -->
   <div class="card no-print hidden" id="adminUsersCard" style="border-color:#c7d2fe;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
       <h3 style="margin:0; color:#312e81;">⚙️ Panel Admin — Pendaftaran &amp; Kelola Akun Bendahara</h3>
@@ -379,7 +374,6 @@
       </div>
     </form>
 
-    <!-- Kotak Info Login yang baru dibuat / direset (siap copy ke WA) -->
     <div id="newCredBox" class="cred-box hidden"></div>
 
     <h4 style="margin:18px 0 8px; color:#312e81;">Daftar Akun Terdaftar</h4>
@@ -402,7 +396,6 @@
     </div>
   </div>
 
-  <!-- FORM INPUT TRANSAKSI (HANYA MUNCUL JIKA LOGIN BENDAHARA / ADMIN) -->
   <div class="card no-print hidden" id="txInputCard">
     <h3 style="margin-top:0" id="t_form_title">Input Transaksi Baru</h3>
     <div class="target-banner" id="inputTargetBanner"></div>
@@ -474,7 +467,6 @@
     </form>
   </div>
 
-  <!-- TABEL DATA TRANSAKSI (PUBLIK, TANPA LOGIN) -->
   <div class="card">
     <div class="filter-bar no-print">
       <div class="filter-inputs">
@@ -526,7 +518,6 @@
   </div>
 </div>
 
-<!-- MODAL LOGIN BENDAHARA / ADMIN -->
 <div class="modal-backdrop hidden no-print" id="loginModal">
   <div class="modal-box">
     <h3 id="t_login_title">🔐 Login Bendahara / Admin</h3>
@@ -558,7 +549,7 @@
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTZFQ_-7Pt7AODADwuxASH5qsL9J6NZFNMLS848ARow2elA41K5kWljFL_phppyxut4w/exec';
 
   let lang = 'id';
-  let currentUser = null; // { loginId, password, id, role, divisi, sheetName, nama, username, email }
+  let currentUser = null;
   let divisions = [];
   let activeSheet = 'Buku Kas';
   let activeLabel = 'Kas Pesantren (Utama)';
@@ -728,7 +719,6 @@
 
   function toggleLang() { lang = lang === 'id' ? 'ar' : 'id'; applyLang(); }
 
-  // ===== AUTH / LOGIN MODAL =====
   function handleAuthClick() {
     if (currentUser) {
       if (!confirm('Keluar dari akun ' + currentUser.nama + '?')) return;
@@ -794,7 +784,6 @@
         } else {
           document.getElementById('btnAdminPanel').classList.add('hidden');
           document.getElementById('adminUsersCard').classList.add('hidden');
-          // Bendahara otomatis diarahkan ke buku kas divisinya sendiri
           await loadData(currentUser.sheetName);
         }
         applyLang();
@@ -825,7 +814,6 @@
     }
   }
 
-  // ===== PANEL ADMIN (DAFTAR & KELOLA AKUN) =====
   function toggleAdminPanel() {
     const card = document.getElementById('adminUsersCard');
     card.classList.toggle('hidden');
@@ -946,10 +934,334 @@
           nama: document.getElementById('admNama').value.trim(),
           username: document.getElementById('admUser').value.trim(),
           email: document.getElementById('admEmail').value.trim(),
-          password_new: ''
+          newPassword: document.getElementById('admPass').value.trim()
         })
       });
-      // Catatan: kirim password akun baru di properti 'newAccPassword' agar tidak menimpa password login Admin
-    } catch (err) {}
+      const json = await res.json();
+      if (json.status === 'ok' && json.account) {
+        msg.textContent = '✅ Akun baru berhasil didaftarkan!';
+        document.getElementById('createAccForm').reset();
+        showCredBox('✅ Akun Berhasil Dibuat — Simpan / Kirim ke Bendahara:', json.account);
+        await loadAccounts();
+        await loadData(activeSheet);
+      } else {
+        msg.textContent = '❌ ' + (json.message || 'Gagal mendaftar akun.');
+      }
+    } catch (err) {
+      msg.textContent = '❌ Error: ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
   }
+
+  async function toggleAccStatus(targetId) {
+    if (!confirm('Ubah status aktif/nonaktif akun ini?')) return;
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_toggle_status',
+          loginId: currentUser.loginId,
+          password: currentUser.password,
+          targetId
+        })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') loadAccounts();
+      else alert('❌ ' + json.message);
+    } catch (e) { alert('❌ ' + e.message); }
+  }
+
+  async function resetAccPass(targetId, nama, username, email, divisi) {
+    const input = prompt(`Masukkan password baru untuk ${nama}\n(atau KOSONGKAN lalu klik OK agar dibuatkan otomatis oleh sistem):`);
+    if (input === null) return;
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_reset_password',
+          loginId: currentUser.loginId,
+          password: currentUser.password,
+          targetId,
+          newPassword: input.trim()
+        })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        showCredBox('🔑 Password Berhasil Direset:', {
+          divisi, nama, username, email, password: json.newPassword
+        });
+      } else {
+        alert('❌ ' + json.message);
+      }
+    } catch (e) { alert('❌ ' + e.message); }
+  }
+
+  function fmtRp(n) { return 'Rp' + Number(n || 0).toLocaleString('id-ID'); }
+
+  function setScanStatus(type, msg) {
+    const el = document.getElementById('scanStatus');
+    if (!msg) { el.className = 'scan-status'; el.textContent = ''; return; }
+    el.className = 'scan-status ' + type;
+    el.textContent = msg;
+  }
+
+  function clearHighlights() {
+    ['fDate', 'fType', 'fCat', 'fAmount', 'fDesc', 'fParty', 'fNote'].forEach(id => {
+      document.getElementById(id).classList.remove('ai-filled');
+    });
+  }
+
+  function highlightField(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('ai-filled');
+  }
+
+  function clearNota() {
+    currentImageBase64 = '';
+    document.getElementById('fCamera').value = '';
+    document.getElementById('fGallery').value = '';
+    document.getElementById('notaPreviewWrap').classList.add('hidden');
+    document.getElementById('notaPreviewImg').src = '';
+    document.getElementById('notaFileName').textContent = '';
+    setScanStatus('', '');
+    clearHighlights();
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1280;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          resolve({ base64: dataUrl.split(',')[1], dataUrl });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleNotaSelected(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const compressed = await compressImage(file);
+    currentImageBase64 = compressed.base64;
+    document.getElementById('notaPreviewImg').src = compressed.dataUrl;
+    document.getElementById('notaFileName').textContent = file.name || 'Nota.jpg';
+    document.getElementById('notaPreviewWrap').classList.remove('hidden');
+    await scanCurrentNota();
+  }
+
+  async function scanCurrentNota() {
+    if (!currentImageBase64 || !currentUser) return;
+    const t = TEXT[lang];
+    const btnRescan = document.getElementById('btnRescan');
+    btnRescan.disabled = true;
+    clearHighlights();
+    setScanStatus('info', t.scanning);
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'scan_nota',
+          loginId: currentUser.loginId,
+          password: currentUser.password,
+          imageBase64: currentImageBase64
+        })
+      });
+      const json = await res.json();
+
+      if (json.status === 'ok' && json.result) {
+        const r = json.result;
+        let filledCount = 0;
+        if (r.tanggal && /^\d{4}-\d{2}-\d{2}$/.test(r.tanggal)) { document.getElementById('fDate').value = r.tanggal; highlightField('fDate'); filledCount++; }
+        if (r.jenis === 'MASUK' || r.jenis === 'KELUAR') { document.getElementById('fType').value = r.jenis; highlightField('fType'); filledCount++; }
+        if (r.kategori && CATEGORIES[r.kategori]) { document.getElementById('fCat').value = r.kategori; highlightField('fCat'); filledCount++; }
+        const cleanNom = String(r.nominal || '').replace(/[^\d]/g, '');
+        if (cleanNom) { document.getElementById('fAmount').value = cleanNom; highlightField('fAmount'); filledCount++; }
+        if (r.uraian) { document.getElementById('fDesc').value = r.uraian; highlightField('fDesc'); filledCount++; }
+        if (r.pihak) { document.getElementById('fParty').value = r.pihak; highlightField('fParty'); filledCount++; }
+        if (r.keterangan) { document.getElementById('fNote').value = r.keterangan; highlightField('fNote'); filledCount++; }
+
+        const modelInfo = r.model_used ? ` [${r.model_used}]` : '';
+        if (r.jelas === false || filledCount < 4) {
+          const extra = r.catatan_ai ? ` (${r.catatan_ai})` : '';
+          setScanStatus('warn', t.scanPartial + extra + modelInfo);
+        } else {
+          setScanStatus('ok', t.scanOk + modelInfo);
+        }
+      } else {
+        setScanStatus('err', t.scanFail + ' (' + (json.message || 'Error') + ')');
+      }
+    } catch (e) {
+      setScanStatus('err', t.scanFail + ' (' + e.message + ')');
+    } finally {
+      btnRescan.disabled = false;
+    }
+  }
+
+  function switchDivision(sheetName) {
+    loadData(sheetName);
+  }
+
+  async function loadData(sheetName) {
+    const btn = document.getElementById('btnRefresh');
+    const t = TEXT[lang];
+    btn.disabled = true;
+    btn.textContent = t.loading;
+
+    try {
+      const q = sheetName ? ('?sheet=' + encodeURIComponent(sheetName)) : '';
+      const res = await fetch(APPS_SCRIPT_URL + q);
+      const json = await res.json();
+      if (json.status === 'ok') {
+        divisions = json.divisions || [{ sheetName: 'Buku Kas', label: 'Kas Pesantren (Utama)' }];
+        activeSheet = json.activeSheet || 'Buku Kas';
+        activeLabel = json.activeLabel || activeSheet;
+        allRows = json.data || [];
+
+        const divSel = document.getElementById('divisionSelect');
+        divSel.innerHTML = divisions.map(d =>
+          `<option value="${esc(d.sheetName)}">${esc(d.label)}</option>`
+        ).join('');
+        divSel.value = activeSheet;
+
+        renderAdminTargetDropdown();
+        updatePrintDate();
+        updateInputBanner();
+        renderTable();
+      } else {
+        alert(t.err + (json.message || 'Gagal membaca data'));
+      }
+    } catch (e) {
+      alert(t.err + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = TEXT[lang].refresh;
+    }
+  }
+
+  function renderTable() {
+    const t = TEXT[lang];
+    const from = document.getElementById('filterFrom').value;
+    const to = document.getElementById('filterTo').value;
+    const ftype = document.getElementById('filterType').value;
+
+    let running = 0, totalIn = 0, totalOut = 0, count = 0;
+    const tbody = document.getElementById('txBody');
+    tbody.innerHTML = '';
+
+    allRows.forEach((r) => {
+      const nom = Number(r.nominal) || 0;
+      const masuk = r.jenis === 'MASUK' ? nom : 0;
+      const keluar = r.jenis === 'KELUAR' ? nom : 0;
+      running += (masuk - keluar);
+
+      if (from && r.tanggal < from) return;
+      if (to && r.tanggal > to) return;
+      if (ftype !== 'ALL' && r.jenis !== ftype) return;
+
+      count++;
+      totalIn += masuk;
+      totalOut += keluar;
+
+      const catLabel = CATEGORIES[r.kategori] ? CATEGORIES[r.kategori][lang] : r.kategori;
+      const typeBadge = r.jenis === 'MASUK'
+        ? `<span class="badge badge-in">${t.masuk}</span>`
+        : `<span class="badge badge-out">${t.keluar}</span>`;
+      const notaCell = r.linkNota
+        ? `<a class="nota-link" href="${esc(r.linkNota)}" target="_blank" rel="noopener">${t.viewNota}</a>`
+        : t.noNota;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${count}</td>
+        <td>${esc(r.tanggal)}</td>
+        <td>${typeBadge}</td>
+        <td>${esc(catLabel)}</td>
+        <td>${esc(r.uraian)}${r.keterangan ? '<br><small style="color:#64748b">' + esc(r.keterangan) + '</small>' : ''}</td>
+        <td>${esc(r.pihak)}</td>
+        <td class="num">${masuk ? fmtRp(masuk) : '-'}</td>
+        <td class="num">${keluar ? fmtRp(keluar) : '-'}</td>
+        <td class="num"><strong>${fmtRp(running)}</strong></td>
+        <td>${notaCell}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (count === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#64748b">${t.empty}</td></tr>`;
+    }
+
+    document.getElementById('kpiIn').textContent = fmtRp(totalIn);
+    document.getElementById('kpiOut').textContent = fmtRp(totalOut);
+    document.getElementById('kpiBal').textContent = fmtRp(totalIn - totalOut);
+    document.getElementById('kpiCnt').textContent = count;
+  }
+
+  async function submitTx(e) {
+    e.preventDefault();
+    if (!currentUser) return;
+    const t = TEXT[lang];
+    const msg = document.getElementById('statusMsg');
+    const btn = document.getElementById('btnSubmit');
+    msg.textContent = t.saving;
+    btn.disabled = true;
+
+    try {
+      const targetSheet = currentUser.role === 'ADMIN' ? activeSheet : currentUser.sheetName;
+      const payload = {
+        action: 'save',
+        loginId: currentUser.loginId,
+        password: currentUser.password,
+        targetSheet: targetSheet,
+        tanggal: document.getElementById('fDate').value,
+        jenis: document.getElementById('fType').value,
+        kategori: document.getElementById('fCat').value,
+        uraian: document.getElementById('fDesc').value,
+        pihak: document.getElementById('fParty').value,
+        nominal: document.getElementById('fAmount').value,
+        keterangan: document.getElementById('fNote').value,
+        imageBase64: currentImageBase64
+      };
+
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        msg.textContent = t.saved;
+        document.getElementById('txForm').reset();
+        clearNota();
+        document.getElementById('fDate').valueAsDate = new Date();
+        await loadData(json.savedTo || targetSheet);
+      } else {
+        msg.textContent = t.err + (json.message || 'Unknown error');
+      }
+    } catch (err) {
+      msg.textContent = t.err + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('fDate').valueAsDate = new Date();
+  applyLang();
+  loadData();
 </script>
+</body>
+</html>
