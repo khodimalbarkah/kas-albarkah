@@ -403,16 +403,27 @@
   }
 
   async function loadData() {
-    if (APPS_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbzOTOgROdEUxpu5AL6w6GJTyJimAlYYHK-6UQk4bkteFLdFKlYOBYK6pMx_SyfxSFzw/exec')) return;
+    if (!APPS_SCRIPT_URL) return;
+    const btn = document.getElementById('btnRefresh');
+    const t = TEXT[lang];
+    btn.disabled = true;
+    btn.textContent = lang === 'ar' ? '⏳ جاري التحميل...' : '⏳ Memuat data...';
+
     try {
       const res = await fetch(APPS_SCRIPT_URL);
       const json = await res.json();
       if (json.status === 'ok') {
         allRows = json.data || [];
         renderTable();
+      } else {
+        alert(t.err + (json.message || 'Gagal membaca data'));
       }
     } catch (e) {
       console.error(e);
+      alert(t.err + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t.refresh;
     }
   }
 
@@ -430,8 +441,9 @@
     tbody.innerHTML = '';
 
     allRows.forEach((r) => {
-      const masuk = r.jenis === 'MASUK' ? r.nominal : 0;
-      const keluar = r.jenis === 'KELUAR' ? r.nominal : 0;
+      const nom = Number(r.nominal) || 0;
+      const masuk = r.jenis === 'MASUK' ? nom : 0;
+      const keluar = r.jenis === 'KELUAR' ? nom : 0;
       running += (masuk - keluar);
 
       if (from && r.tanggal < from) return;
