@@ -194,7 +194,7 @@
     <div class="toolbar no-print">
       <button class="btn-lang" onclick="toggleLang()" id="btnLang">العربية</button>
       <button class="btn-pin" onclick="toggleAdmin()" id="btnAdmin">🔐 Mode Pengurus</button>
-      <button class="btn-print" onclick="window.print()" id="btnPrint">🖨️ Cetak / Simpan PDF</button>
+      <button class="btn-print" onclick="printReport()" id="btnPrint">🖨️ Cetak / Simpan PDF</button>
     </div>
   </header>
 
@@ -425,6 +425,32 @@
     }
   };
 
+  function updatePrintDate() {
+    const now = new Date();
+    const tgl = now.getDate();
+    const blnIdx = now.getMonth();
+    const thn = now.getFullYear();
+
+    const bulanId = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const bulanAr = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    document.getElementById('t_sign_city').textContent = (lang === 'ar')
+      ? `تشانجور، ${tgl} ${bulanAr[blnIdx]} ${thn}`
+      : `Cianjur, ${tgl} ${bulanId[blnIdx]} ${thn}`;
+  }
+
+  function printReport() {
+    updatePrintDate();
+    window.print();
+  }
+  window.addEventListener('beforeprint', updatePrintDate);
+  
   function applyLang() {
     const t = TEXT[lang];
     document.documentElement.lang = lang;
@@ -470,7 +496,7 @@
     document.getElementById('th_out').textContent = t.thOut;
     document.getElementById('th_bal').textContent = t.thBal;
     document.getElementById('th_nota').textContent = t.thNota;
-    document.getElementById('t_sign_city').textContent = t.signCity;
+    updatePrintDate();
     document.getElementById('t_sign_role').textContent = t.signRole;
 
     const catSelect = document.getElementById('fCat');
@@ -775,10 +801,32 @@
     }
   }
 
+ async function checkSavedSession() {
+    const savedPin = sessionStorage.getItem('albarkah_pin');
+    if (!savedPin) return;
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'verify_pin', pin: savedPin })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        adminPin = savedPin;
+        document.getElementById('adminCard').classList.remove('hidden');
+        applyLang();
+      } else {
+        sessionStorage.removeItem('albarkah_pin');
+      }
+    } catch (e) {
+      sessionStorage.removeItem('albarkah_pin');
+    }
+  }
+
   document.getElementById('fDate').valueAsDate = new Date();
-  if (adminPin) document.getElementById('adminCard').classList.remove('hidden');
   applyLang();
   loadData();
+  checkSavedSession();
 </script>
 </body>
 </html>
