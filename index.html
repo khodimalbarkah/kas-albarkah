@@ -26,7 +26,7 @@
       line-height: 1.5;
     }
     html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
     header {
       background: var(--primary);
       color: #fff;
@@ -41,19 +41,20 @@
     }
     header h1 { margin: 0; font-size: 1.25rem; }
     header p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     button, .btn {
       cursor: pointer;
       border: none;
       border-radius: 8px;
       padding: 8px 14px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-family: inherit;
     }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-lang { background: #fff; color: var(--primary); }
     .btn-pin { background: #fde047; color: #1e293b; }
+    .btn-admin-panel { background: #e0e7ff; color: #312e81; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-print { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
@@ -61,6 +62,46 @@
     .btn-gal { background: #1d4ed8; color: #fff; }
     .btn-ai { background: #6d28d9; color: #fff; }
     .btn-del { background: #fee2e2; color: #991b1b; }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+
+    /* Bar Pilihan Divisi (Publik Tanpa Login) */
+    .div-bar {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .div-selector-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .div-selector-wrap select {
+      max-width: 320px;
+      font-weight: 700;
+      color: var(--primary);
+      border: 1.5px solid #86efac;
+      background: #f0fdf4;
+    }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef9c3;
+      color: #713f12;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
 
     .grid-kpi {
       display: grid;
@@ -80,7 +121,6 @@
     .val-in { color: #15803d; }
     .val-out { color: var(--danger); }
 
-    /* Kotak Upload & Scan AI di Posisi Pertama */
     .nota-upload-box {
       background: #f0fdf4;
       border: 1.5px dashed #86efac;
@@ -125,6 +165,39 @@
     .scan-status.warn { display: block; background: #fef3c7; color: #92400e; }
     .scan-status.err  { display: block; background: #fee2e2; color: #991b1b; }
 
+    .target-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cred-box {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+    }
+    .cred-box code {
+      background: #ffffff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #bbf7d0;
+      font-weight: 700;
+      color: #14532d;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -163,15 +236,39 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 99px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
     }
     .badge-in { background: #dcfce7; color: #166534; }
     .badge-out { background: #fee2e2; color: #991b1b; }
+    .badge-admin { background: #e0e7ff; color: #3730a3; }
+    .badge-bend { background: #dcfce7; color: #166534; }
     .nota-link { color: #0369a1; font-weight: 600; text-decoration: underline; }
     .hidden { display: none !important; }
     .print-only { display: none; }
-    #statusMsg { font-size: 0.85rem; margin-top: 8px; font-weight: 600; }
+    #statusMsg { font-size: 0.85rem; font-weight: 600; }
+
+    /* Modal Login */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box h3 { margin: 0 0 6px; color: var(--primary); }
+    .pass-row { display: flex; gap: 6px; align-items: center; }
 
     @media print {
       body { background: #fff; }
@@ -190,14 +287,26 @@
     <div>
       <h1 id="t_title">Ma'had Al-Barkah — Buku Kas Operasional</h1>
       <p id="t_subtitle">Laporan Keuangan Harian &amp; Arsip Nota Digital</p>
+      <p class="print-only" id="printDivSubtitle" style="font-weight:700; margin-top:4px;"></p>
     </div>
     <div class="toolbar no-print">
       <button class="btn-lang" onclick="toggleLang()" id="btnLang">العربية</button>
-      <button class="btn-pin" onclick="toggleAdmin()" id="btnAdmin">🔐 Mode Pengurus</button>
+      <button class="btn-admin-panel hidden" onclick="toggleAdminPanel()" id="btnAdminPanel">⚙️ Kelola Akun</button>
+      <button class="btn-pin" onclick="handleAuthClick()" id="btnAuth">🔐 Login Bendahara / Admin</button>
       <button class="btn-print" onclick="printReport()" id="btnPrint">🖨️ Cetak / Simpan PDF</button>
     </div>
   </header>
 
+  <!-- PILIH DIVISI / BUKU KAS (PUBLIK, TANPA LOGIN) -->
+  <div class="div-bar no-print">
+    <div class="div-selector-wrap">
+      <strong id="t_pick_div" style="color:#14532d; font-size:0.88rem;">📂 Pilih Divisi Keuangan:</strong>
+      <select id="divisionSelect" onchange="switchDivision(this.value)"></select>
+    </div>
+    <div id="userStatusPill" class="user-pill hidden"></div>
+  </div>
+
+  <!-- KPI RINGKASAN -->
   <div class="grid-kpi">
     <div class="card kpi-card">
       <div class="kpi-label" id="t_kpi_in">Total Pemasukan</div>
@@ -217,11 +326,88 @@
     </div>
   </div>
 
-  <div class="card no-print hidden" id="adminCard">
-    <h3 style="margin-top:0" id="t_form_title">Input Transaksi Baru</h3>
-    <form id="txForm" onsubmit="submitTx(event)">
+  <!-- PANEL KHUSUS ADMIN: KELOLA AKUN BENDAHARA & DIVISI -->
+  <div class="card no-print hidden" id="adminUsersCard" style="border-color:#c7d2fe;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h3 style="margin:0; color:#312e81;">⚙️ Panel Admin — Pendaftaran &amp; Kelola Akun Bendahara</h3>
+      <button type="button" class="btn-outline btn-sm" onclick="toggleAdminPanel()">Tutup Panel</button>
+    </div>
 
-      <!-- LANGKAH 1: UPLOAD NOTA (KAMERA / GALERI) + AUTO-SCAN AI -->
+    <form id="createAccForm" onsubmit="submitCreateAccount(event)">
+      <div class="form-grid">
+        <div>
+          <label>Nama Divisi Keuangan *</label>
+          <input type="text" id="admDivisi" placeholder="Contoh: Bendahara Yayasan" required />
+        </div>
+        <div>
+          <label>Target Tab Buku Kas</label>
+          <select id="admTargetSheet">
+            <option value="__NEW__">✨ Buat Tab Buku Kas Baru Otomatis</option>
+          </select>
+        </div>
+        <div>
+          <label>Peran Akun</label>
+          <select id="admRole">
+            <option value="BENDAHARA">Bendahara Divisi</option>
+            <option value="ADMIN">Admin Utama</option>
+          </select>
+        </div>
+        <div>
+          <label>Nama Lengkap Bendahara *</label>
+          <input type="text" id="admNama" placeholder="Contoh: Ust. Ahmad" required />
+        </div>
+        <div>
+          <label>Username (tanpa spasi) *</label>
+          <input type="text" id="admUser" placeholder="contoh: bendahara_yayasan" required />
+        </div>
+        <div>
+          <label>Email Akun *</label>
+          <input type="email" id="admEmail" placeholder="yayasan@albarkah.id" required />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label>Password (ketik manual, atau kosongkan / klik tombol agar dibuat otomatis sistem)</label>
+          <div class="pass-row">
+            <input type="text" id="admPass" placeholder="Kosongkan untuk otomatis dari sistem..." />
+            <button type="button" class="btn-outline" style="white-space:nowrap;" onclick="fillRandomPass()">🎲 Acak Otomatis</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button type="submit" class="btn-primary" id="btnCreateAcc">➕ Daftarkan Akun Baru</button>
+        <span id="admMsg" style="font-size:0.84rem; font-weight:600;"></span>
+      </div>
+    </form>
+
+    <!-- Kotak Info Login yang baru dibuat / direset (siap copy ke WA) -->
+    <div id="newCredBox" class="cred-box hidden"></div>
+
+    <h4 style="margin:18px 0 8px; color:#312e81;">Daftar Akun Terdaftar</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Divisi &amp; Tab</th>
+            <th>Nama</th>
+            <th>Username / Email</th>
+            <th>Peran</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="accountsBody">
+          <tr><td colspan="6" style="text-align:center;color:#64748b;">Memuat akun...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FORM INPUT TRANSAKSI (HANYA MUNCUL JIKA LOGIN BENDAHARA / ADMIN) -->
+  <div class="card no-print hidden" id="txInputCard">
+    <h3 style="margin-top:0" id="t_form_title">Input Transaksi Baru</h3>
+    <div class="target-banner" id="inputTargetBanner"></div>
+
+    <form id="txForm" onsubmit="submitTx(event)">
       <div class="nota-upload-box">
         <label id="t_lbl_nota" style="color:#14532d; font-size:0.85rem;">
           1. Upload Bukti Nota (Otomatis Dibaca AI untuk Mengisi Kolom)
@@ -244,11 +430,9 @@
             </div>
           </div>
         </div>
-
         <div id="scanStatus" class="scan-status"></div>
       </div>
 
-      <!-- LANGKAH 2: KOLOM DATA (TERISI OTOMATIS / BISA EDIT MANUAL) -->
       <div class="form-grid">
         <div>
           <label id="t_lbl_date">Tanggal</label>
@@ -290,6 +474,7 @@
     </form>
   </div>
 
+  <!-- TABEL DATA TRANSAKSI (PUBLIK, TANPA LOGIN) -->
   <div class="card">
     <div class="filter-bar no-print">
       <div class="filter-inputs">
@@ -310,7 +495,7 @@
           </select>
         </div>
       </div>
-      <button class="btn-outline" onclick="loadData()" id="btnRefresh">🔄 Muat Ulang Data</button>
+      <button class="btn-outline" onclick="loadData(activeSheet)" id="btnRefresh">🔄 Muat Ulang Data</button>
     </div>
 
     <div class="table-wrap">
@@ -334,20 +519,52 @@
     </div>
 
     <div class="print-only" style="margin-top:28px; text-align:end;">
-      <p id="t_sign_city">Cianjur, .............................. 2026</p>
+      <p id="t_sign_city"></p>
       <p id="t_sign_role" style="margin-bottom:50px;">Khodim Pondok Pesantren Al-Barkah</p>
       <p><strong>Bagus Haziratul Qodsiyah, S.Pd., M.A.</strong></p>
     </div>
   </div>
 </div>
 
+<!-- MODAL LOGIN BENDAHARA / ADMIN -->
+<div class="modal-backdrop hidden no-print" id="loginModal">
+  <div class="modal-box">
+    <h3 id="t_login_title">🔐 Login Bendahara / Admin</h3>
+    <p id="t_login_desc" style="font-size:0.82rem; color:#64748b; margin-top:0;">
+      Hanya untuk pengisian kas atau pengelolaan akun. Melihat &amp; cetak PDF tidak perlu login.
+    </p>
+    <form onsubmit="submitLogin(event)">
+      <div style="margin-bottom:10px;">
+        <label id="t_lbl_loginid">Email atau Username</label>
+        <input type="text" id="loginId" placeholder="admin@albarkah.id / username" required />
+      </div>
+      <div style="margin-bottom:12px;">
+        <label id="t_lbl_pass">Password</label>
+        <div class="pass-row">
+          <input type="password" id="loginPass" placeholder="••••••••" required />
+          <button type="button" class="btn-outline btn-sm" onclick="togglePassEye()">👁️</button>
+        </div>
+      </div>
+      <div id="loginError" class="scan-status err" style="margin-bottom:10px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-outline" onclick="closeLoginModal()" id="btnLoginCancel">Batal</button>
+        <button type="submit" class="btn-primary" id="btnLoginSubmit">Masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhiTFgCVIqNQe4JqG5R4tbyds0X8m52UkPz25-DLAWdX5yPce4kUf7GeaWJAqnqhuPSg/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTZFQ_-7Pt7AODADwuxASH5qsL9J6NZFNMLS848ARow2elA41K5kWljFL_phppyxut4w/exec';
 
   let lang = 'id';
-  let adminPin = sessionStorage.getItem('albarkah_pin') || '';
+  let currentUser = null; // { loginId, password, id, role, divisi, sheetName, nama, username, email }
+  let divisions = [];
+  let activeSheet = 'Buku Kas';
+  let activeLabel = 'Kas Pesantren (Utama)';
   let allRows = [];
   let currentImageBase64 = '';
+  let lastCredText = '';
 
   const CATEGORIES = {
     dana_yayasan: { id: 'Dana Yayasan', ar: 'تمويل المؤسسة' },
@@ -363,18 +580,17 @@
   const TEXT = {
     id: {
       title: "Ma'had Al-Barkah — Buku Kas Operasional",
-      subtitle: "Laporan Keuangan Harian & Arsip Nota Digital",
+      subtitle: "Laporan Keuangan Multi-Divisi & Arsip Nota Digital",
       btnLang: "العربية",
-      btnAdminLock: "🔐 Mode Pengurus",
-      btnAdminOpen: "🔓 Mode Pengurus (Aktif)",
+      btnLogin: "🔐 Login Bendahara / Admin",
+      btnLogout: "🚪 Keluar",
       btnPrint: "🖨️ Cetak / Simpan PDF",
+      pickDiv: "📂 Pilih Divisi Keuangan:",
       kpiIn: "Total Pemasukan", kpiOut: "Total Pengeluaran", kpiBal: "Saldo Kas", kpiCnt: "Jumlah Transaksi",
       formTitle: "Input Transaksi Baru",
       lblNota: "1. Upload Bukti Nota (Otomatis Dibaca AI untuk Mengisi Kolom)",
-      btnCam: "📷 Ambil dari Kamera",
-      btnGal: "🖼️ Pilih dari Galeri",
-      btnRescan: "✨ Scan Ulang AI",
-      btnRemoveNota: "❌ Hapus Foto",
+      btnCam: "📷 Ambil dari Kamera", btnGal: "🖼️ Pilih dari Galeri",
+      btnRescan: "✨ Scan Ulang AI", btnRemoveNota: "❌ Hapus Foto",
       lblDate: "Tanggal", lblType: "Jenis Transaksi", lblCat: "Kategori", lblAmount: "Nominal (Rp)",
       lblDesc: "Uraian Item / Keperluan", lblParty: "Sumber / Penerima", lblNote: "Keterangan Tambahan",
       btnSubmit: "Simpan Transaksi",
@@ -384,28 +600,28 @@
       thDate: "Tanggal", thType: "Jenis", thCat: "Kategori", thDesc: "Uraian",
       thParty: "Sumber/Penerima", thIn: "Pemasukan", thOut: "Pengeluaran", thBal: "Saldo", thNota: "Nota",
       viewNota: "Lihat Nota", noNota: "-",
-      signCity: "Cianjur, .............................. 2026", signRole: "Khodim Pondok Pesantren Al-Barkah",
-      askPin: "Masukkan PIN Pengurus:", saving: "⏳ Mengunggah data & foto nota...",
-      saved: "✅ Tersimpan ke Google Sheets & Drive!", err: "❌ Gagal: ", empty: "Belum ada data.",
+      signRole: "Khodim Pondok Pesantren Al-Barkah",
+      saving: "⏳ Mengunggah data & foto nota...",
+      saved: "✅ Tersimpan ke buku kas divisi!", err: "❌ Gagal: ", empty: "Belum ada data pada divisi ini.",
       scanning: "⏳ AI sedang membaca foto nota...",
       scanOk: "✅ Nota berhasil dibaca AI. Silakan periksa lalu klik Simpan.",
       scanPartial: "⚠️ Foto kurang jelas, hanya sebagian kolom terisi. Silakan lengkapi secara manual.",
-      scanFail: "❌ Gagal membaca nota otomatis. Foto tetap tersimpan—silakan isi kolom secara manual."
+      scanFail: "❌ Gagal membaca nota otomatis. Foto tetap tersimpan—silakan isi kolom secara manual.",
+      divPrefix: "Divisi: "
     },
     ar: {
       title: "معهد البركة — دفتر الصندوق التشغيلي",
-      subtitle: "التقرير المالي اليومي وأرشيف الفواتير الرقمي",
+      subtitle: "التقرير المالي متعدد الأقسام وأرشيف الفواتير الرقمي",
       btnLang: "Bahasa Indonesia",
-      btnAdminLock: "🔐 وضع الإدارة",
-      btnAdminOpen: "🔓 وضع الإدارة (مفعل)",
+      btnLogin: "🔐 دخول أمين الصندوق / المدير",
+      btnLogout: "🚪 خروج",
       btnPrint: "🖨️ طباعة / حفظ PDF",
+      pickDiv: "📂 اختر القسم المالي:",
       kpiIn: "إجمالي الإيرادات", kpiOut: "إجمالي المصروفات", kpiBal: "الرصيد المتاح", kpiCnt: "عدد المعاملات",
       formTitle: "إضافة معاملة جديدة",
-      lblNota: "١. رفع صورة الفاتورة (يقرأها الذكاء الاصطناعي تلقائياً لملء الحقول)",
-      btnCam: "📷 التقاط بالكاميرا",
-      btnGal: "🖼️ اختيار من المعرض",
-      btnRescan: "✨ إعادة الفحص بالذكاء",
-      btnRemoveNota: "❌ حذف الصورة",
+      lblNota: "١. رفع صورة الفاتورة (يقرأها الذكاء الاصطناعي تلقائياً)",
+      btnCam: "📷 التقاط بالكاميرا", btnGal: "🖼️ اختيار من المعرض",
+      btnRescan: "✨ إعادة الفحص", btnRemoveNota: "❌ حذف الصورة",
       lblDate: "التاريخ", lblType: "نوع المعاملة", lblCat: "الفئة", lblAmount: "المبلغ (روبية)",
       lblDesc: "البيان / التفاصيل", lblParty: "المصدر / المستلم", lblNote: "ملاحظات إضافية",
       btnSubmit: "حفظ المعاملة",
@@ -415,34 +631,34 @@
       thDate: "التاريخ", thType: "النوع", thCat: "الفئة", thDesc: "البيان",
       thParty: "المصدر/المستلم", thIn: "إيراد", thOut: "مصروف", thBal: "الرصيد", thNota: "الفاتورة",
       viewNota: "عرض الفاتورة", noNota: "-",
-      signCity: "تشانجور، .............................. 2026", signRole: "خادم معهد البركة الإسلامي",
-      askPin: "أدخل رمز الإدارة (PIN):", saving: "⏳ جاري رفع البيانات والفاتورة...",
-      saved: "✅ تم الحفظ في Google Sheets و Drive!", err: "❌ خطأ: ", empty: "لا توجد بيانات بعد.",
+      signRole: "خادم معهد البركة الإسلامي",
+      saving: "⏳ جاري رفع البيانات والفاتورة...",
+      saved: "✅ تم الحفظ في سجل القسم!", err: "❌ خطأ: ", empty: "لا توجد بيانات في هذا القسم بعد.",
       scanning: "⏳ يقوم الذكاء الاصطناعي بقراءة الفاتورة...",
       scanOk: "✅ تمت قراءة الفاتورة بنجاح. يرجى المراجعة ثم الحفظ.",
-      scanPartial: "⚠️ الصورة غير واضحة تماماً، تم ملء بعض الحقول فقط. يرجى الإكمال يدوياً.",
-      scanFail: "❌ تعذر القراءة التلقائية. الصورة محفوظة—يرجى ملء الحقول يدوياً."
+      scanPartial: "⚠️ الصورة غير واضحة تماماً، تم ملء بعض الحقول فقط.",
+      scanFail: "❌ تعذر القراءة التلقائية. يرجى ملء الحقول يدوياً.",
+      divPrefix: "القسم: "
     }
   };
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
 
   function updatePrintDate() {
     const now = new Date();
     const tgl = now.getDate();
     const blnIdx = now.getMonth();
     const thn = now.getFullYear();
-
-    const bulanId = [
-      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
-    const bulanAr = [
-      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-    ];
-
+    const bulanId = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const bulanAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
     document.getElementById('t_sign_city').textContent = (lang === 'ar')
       ? `تشانجور، ${tgl} ${bulanAr[blnIdx]} ${thn}`
       : `Cianjur, ${tgl} ${bulanId[blnIdx]} ${thn}`;
+    document.getElementById('printDivSubtitle').textContent = TEXT[lang].divPrefix + activeLabel;
   }
 
   function printReport() {
@@ -450,7 +666,7 @@
     window.print();
   }
   window.addEventListener('beforeprint', updatePrintDate);
-  
+
   function applyLang() {
     const t = TEXT[lang];
     document.documentElement.lang = lang;
@@ -458,8 +674,9 @@
     document.getElementById('t_title').textContent = t.title;
     document.getElementById('t_subtitle').textContent = t.subtitle;
     document.getElementById('btnLang').textContent = t.btnLang;
-    document.getElementById('btnAdmin').textContent = adminPin ? t.btnAdminOpen : t.btnAdminLock;
+    document.getElementById('btnAuth').textContent = currentUser ? `${t.btnLogout} (${currentUser.username})` : t.btnLogin;
     document.getElementById('btnPrint').textContent = t.btnPrint;
+    document.getElementById('t_pick_div').textContent = t.pickDiv;
     document.getElementById('t_kpi_in').textContent = t.kpiIn;
     document.getElementById('t_kpi_out').textContent = t.kpiOut;
     document.getElementById('t_kpi_bal').textContent = t.kpiBal;
@@ -496,7 +713,6 @@
     document.getElementById('th_out').textContent = t.thOut;
     document.getElementById('th_bal').textContent = t.thBal;
     document.getElementById('th_nota').textContent = t.thNota;
-    updatePrintDate();
     document.getElementById('t_sign_role').textContent = t.signRole;
 
     const catSelect = document.getElementById('fCat');
@@ -505,328 +721,235 @@
       .map(([k, v]) => `<option value="${k}">${v[lang]}</option>`).join('');
     if (prevCat) catSelect.value = prevCat;
 
+    updatePrintDate();
+    updateInputBanner();
     renderTable();
   }
 
-  function toggleLang() {
-    lang = lang === 'id' ? 'ar' : 'id';
-    applyLang();
-  }
+  function toggleLang() { lang = lang === 'id' ? 'ar' : 'id'; applyLang(); }
 
-  function toggleAdmin() {
-    const card = document.getElementById('adminCard');
-    if (adminPin) {
-      adminPin = '';
-      sessionStorage.removeItem('albarkah_pin');
-      card.classList.add('hidden');
+  // ===== AUTH / LOGIN MODAL =====
+  function handleAuthClick() {
+    if (currentUser) {
+      if (!confirm('Keluar dari akun ' + currentUser.nama + '?')) return;
+      currentUser = null;
+      document.getElementById('txInputCard').classList.add('hidden');
+      document.getElementById('adminUsersCard').classList.add('hidden');
+      document.getElementById('btnAdminPanel').classList.add('hidden');
+      document.getElementById('userStatusPill').classList.add('hidden');
+      applyLang();
     } else {
-      const pin = prompt(TEXT[lang].askPin);
-      if (pin) {
-        adminPin = pin;
-        sessionStorage.setItem('albarkah_pin', pin);
-        card.classList.remove('hidden');
-      }
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('loginId').value = '';
+      document.getElementById('loginPass').value = '';
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('loginId').focus();
     }
-    applyLang();
   }
 
-  function fmtRp(n) {
-    return 'Rp' + Number(n || 0).toLocaleString('id-ID');
+  function closeLoginModal() {
+    document.getElementById('loginModal').classList.add('hidden');
   }
 
-  function setScanStatus(type, msg) {
-    const el = document.getElementById('scanStatus');
-    if (!msg) { el.className = 'scan-status'; el.textContent = ''; return; }
-    el.className = 'scan-status ' + type;
-    el.textContent = msg;
+  function togglePassEye() {
+    const el = document.getElementById('loginPass');
+    el.type = el.type === 'password' ? 'text' : 'password';
   }
 
-  function clearHighlights() {
-    ['fDate', 'fType', 'fCat', 'fAmount', 'fDesc', 'fParty', 'fNote'].forEach(id => {
-      document.getElementById(id).classList.remove('ai-filled');
+  async function submitLogin(e) {
+    e.preventDefault();
+    const loginId = document.getElementById('loginId').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+    const errBox = document.getElementById('loginError');
+    const btn = document.getElementById('btnLoginSubmit');
+
+    errBox.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = '⏳ Memeriksa...';
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'login', loginId, password })
+      });
+      const json = await res.json();
+
+      if (json.status === 'ok' && json.user) {
+        currentUser = { ...json.user, loginId, password };
+        closeLoginModal();
+
+        const pill = document.getElementById('userStatusPill');
+        pill.textContent = currentUser.role === 'ADMIN'
+          ? `🛡️ Admin: ${currentUser.nama}`
+          : `👤 ${currentUser.nama} (${currentUser.divisi})`;
+        pill.classList.remove('hidden');
+
+        document.getElementById('txInputCard').classList.remove('hidden');
+
+        if (currentUser.role === 'ADMIN') {
+          document.getElementById('btnAdminPanel').classList.remove('hidden');
+          document.getElementById('adminUsersCard').classList.remove('hidden');
+          loadAccounts();
+        } else {
+          document.getElementById('btnAdminPanel').classList.add('hidden');
+          document.getElementById('adminUsersCard').classList.add('hidden');
+          // Bendahara otomatis diarahkan ke buku kas divisinya sendiri
+          await loadData(currentUser.sheetName);
+        }
+        applyLang();
+      } else {
+        errBox.textContent = '❌ ' + (json.message || 'Login gagal.');
+        errBox.style.display = 'block';
+      }
+    } catch (err) {
+      errBox.textContent = '❌ Gagal terhubung: ' + err.message;
+      errBox.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Masuk';
+    }
+  }
+
+  function updateInputBanner() {
+    const banner = document.getElementById('inputTargetBanner');
+    if (!currentUser) return;
+    if (currentUser.role === 'ADMIN') {
+      banner.innerHTML = `<span>🛡️ Mode Admin — Transaksi akan disimpan ke divisi yang sedang dipilih: <strong>${esc(activeLabel)}</strong></span>`;
+    } else {
+      const viewingOther = activeSheet !== currentUser.sheetName;
+      banner.innerHTML = `
+        <span>📌 Input terkunci khusus untuk divisi Anda: <strong>${esc(currentUser.divisi)}</strong></span>
+        ${viewingOther ? `<button type="button" class="btn-outline btn-sm" onclick="loadData('${esc(currentUser.sheetName)}')">Lihat Divisi Saya</button>` : ''}
+      `;
+    }
+  }
+
+  // ===== PANEL ADMIN (DAFTAR & KELOLA AKUN) =====
+  function toggleAdminPanel() {
+    const card = document.getElementById('adminUsersCard');
+    card.classList.toggle('hidden');
+    if (!card.classList.contains('hidden')) loadAccounts();
+  }
+
+  function fillRandomPass() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+    let out = '';
+    for (let i = 0; i < 8; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    document.getElementById('admPass').value = out;
+  }
+
+  function renderAdminTargetDropdown() {
+    const sel = document.getElementById('admTargetSheet');
+    const prev = sel.value;
+    sel.innerHTML = `<option value="__NEW__">✨ Buat Tab Buku Kas Baru Otomatis</option>` +
+      divisions.map(d => `<option value="${esc(d.sheetName)}">Gabung ke: ${esc(d.label)} (${esc(d.sheetName)})</option>`).join('');
+    if (prev) sel.value = prev;
+  }
+
+  async function loadAccounts() {
+    if (!currentUser || currentUser.role !== 'ADMIN') return;
+    const tbody = document.getElementById('accountsBody');
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">⏳ Memuat daftar akun...</td></tr>`;
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_list_accounts',
+          loginId: currentUser.loginId,
+          password: currentUser.password
+        })
+      });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        const list = json.accounts || [];
+        tbody.innerHTML = list.map(a => {
+          const isAktif = a.status === 'AKTIF';
+          const roleBadge = a.role === 'ADMIN'
+            ? `<span class="badge badge-admin">ADMIN</span>`
+            : `<span class="badge badge-bend">BENDAHARA</span>`;
+          const statusBadge = isAktif
+            ? `<span class="badge badge-in">AKTIF</span>`
+            : `<span class="badge badge-out">NONAKTIF</span>`;
+          const toggleBtn = a.id === currentUser.id
+            ? ''
+            : `<button type="button" class="btn-outline btn-sm" onclick="toggleAccStatus('${esc(a.id)}')">${isAktif ? 'Nonaktifkan' : 'Aktifkan'}</button>`;
+          return `
+            <tr>
+              <td><strong>${esc(a.divisi)}</strong><br><small style="color:#64748b">Tab: ${esc(a.sheetName)}</small></td>
+              <td>${esc(a.nama)}</td>
+              <td><strong>${esc(a.username)}</strong><br><small style="color:#64748b">${esc(a.email)}</small></td>
+              <td>${roleBadge}</td>
+              <td>${statusBadge}</td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn-outline btn-sm" onclick="resetAccPass('${esc(a.id)}','${esc(a.nama)}','${esc(a.username)}','${esc(a.email)}','${esc(a.divisi)}')">🔑 Reset Pass</button>
+                ${toggleBtn}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="6" style="color:#b91c1c;">Gagal memuat akun: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  function showCredBox(title, info) {
+    lastCredText = `Info Login Buku Kas Ma'had Al-Barkah\n` +
+      `Web: ${window.location.origin}\n` +
+      `Divisi: ${info.divisi}\n` +
+      `Nama: ${info.nama}\n` +
+      `Username: ${info.username}\n` +
+      `Email: ${info.email}\n` +
+      `Password: ${info.password}`;
+
+    const box = document.getElementById('newCredBox');
+    box.innerHTML = `
+      <strong>${esc(title)}</strong><br>
+      Divisi: <code>${esc(info.divisi)}</code> |
+      Username: <code>${esc(info.username)}</code> |
+      Email: <code>${esc(info.email)}</code> |
+      Password: <code>${esc(info.password)}</code>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn-primary btn-sm" onclick="copyCreds()">📋 Salin Info Login (untuk WA)</button>
+      </div>
+    `;
+    box.classList.remove('hidden');
+  }
+
+  function copyCreds() {
+    if (!lastCredText) return;
+    navigator.clipboard.writeText(lastCredText).then(() => {
+      alert('✅ Info login berhasil disalin! Silakan tempel (paste) ke WhatsApp bendahara.');
     });
   }
 
-  function highlightField(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('ai-filled');
-  }
-
-  function clearNota() {
-    currentImageBase64 = '';
-    document.getElementById('fCamera').value = '';
-    document.getElementById('fGallery').value = '';
-    document.getElementById('notaPreviewWrap').classList.add('hidden');
-    document.getElementById('notaPreviewImg').src = '';
-    document.getElementById('notaFileName').textContent = '';
-    setScanStatus('', '');
-    clearHighlights();
-  }
-
-  function compressImage(file) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 1280;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-          resolve({ base64: dataUrl.split(',')[1], dataUrl });
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // Dipicu otomatis saat foto dipilih dari Kamera maupun Galeri
-  async function handleNotaSelected(input) {
-    if (!input.files || !input.files[0]) return;
-    const file = input.files[0];
-
-    const compressed = await compressImage(file);
-    currentImageBase64 = compressed.base64;
-
-    document.getElementById('notaPreviewImg').src = compressed.dataUrl;
-    document.getElementById('notaFileName').textContent = file.name || 'Nota.jpg';
-    document.getElementById('notaPreviewWrap').classList.remove('hidden');
-
-    // Langsung jalankan scan AI
-    await scanCurrentNota();
-  }
-
-  async function scanCurrentNota() {
-    if (!currentImageBase64) return;
-    const t = TEXT[lang];
-    const btnRescan = document.getElementById('btnRescan');
-    btnRescan.disabled = true;
-    clearHighlights();
-    setScanStatus('info', t.scanning);
+  async function submitCreateAccount(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnCreateAcc');
+    const msg = document.getElementById('admMsg');
+    btn.disabled = true;
+    msg.textContent = '⏳ Mendaftarkan akun & menyiapkan tab kas...';
 
     try {
       const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
-          action: 'scan_nota',
-          pin: adminPin,
-          imageBase64: currentImageBase64
+          action: 'admin_create_account',
+          loginId: currentUser.loginId,
+          password: currentUser.password,
+          divisi: document.getElementById('admDivisi').value.trim(),
+          existingSheet: document.getElementById('admTargetSheet').value,
+          role: document.getElementById('admRole').value,
+          nama: document.getElementById('admNama').value.trim(),
+          username: document.getElementById('admUser').value.trim(),
+          email: document.getElementById('admEmail').value.trim(),
+          password_new: ''
         })
       });
-      const json = await res.json();
-
-      if (json.status === 'ok' && json.result) {
-        const r = json.result;
-        let filledCount = 0;
-
-        if (r.tanggal && /^\d{4}-\d{2}-\d{2}$/.test(r.tanggal)) {
-          document.getElementById('fDate').value = r.tanggal;
-          highlightField('fDate'); filledCount++;
-        }
-        if (r.jenis === 'MASUK' || r.jenis === 'KELUAR') {
-          document.getElementById('fType').value = r.jenis;
-          highlightField('fType'); filledCount++;
-        }
-        if (r.kategori && CATEGORIES[r.kategori]) {
-          document.getElementById('fCat').value = r.kategori;
-          highlightField('fCat'); filledCount++;
-        }
-        const cleanNom = String(r.nominal || '').replace(/[^\d]/g, '');
-        if (cleanNom) {
-          document.getElementById('fAmount').value = cleanNom;
-          highlightField('fAmount'); filledCount++;
-        }
-        if (r.uraian) {
-          document.getElementById('fDesc').value = r.uraian;
-          highlightField('fDesc'); filledCount++;
-        }
-        if (r.pihak) {
-          document.getElementById('fParty').value = r.pihak;
-          highlightField('fParty'); filledCount++;
-        }
-        if (r.keterangan) {
-          document.getElementById('fNote').value = r.keterangan;
-          highlightField('fNote'); filledCount++;
-        }
-
-        const modelInfo = r.model_used ? ` [${r.model_used}]` : '';
-        if (r.jelas === false || filledCount < 4) {
-          const extra = r.catatan_ai ? ` (${r.catatan_ai})` : '';
-          setScanStatus('warn', t.scanPartial + extra + modelInfo);
-        } else {
-          setScanStatus('ok', t.scanOk + modelInfo);
-        }
-      } else {
-        setScanStatus('err', t.scanFail + ' (' + (json.message || 'Error') + ')');
-      }
-    } catch (e) {
-      setScanStatus('err', t.scanFail + ' (' + e.message + ')');
-    } finally {
-      btnRescan.disabled = false;
-    }
+      // Catatan: kirim password akun baru di properti 'newAccPassword' agar tidak menimpa password login Admin
+    } catch (err) {}
   }
-
-  async function loadData() {
-    if (!APPS_SCRIPT_URL) return;
-    const btn = document.getElementById('btnRefresh');
-    const t = TEXT[lang];
-    btn.disabled = true;
-    btn.textContent = t.loading;
-
-    try {
-      const res = await fetch(APPS_SCRIPT_URL);
-      const json = await res.json();
-      if (json.status === 'ok') {
-        allRows = json.data || [];
-        renderTable();
-      } else {
-        alert(t.err + (json.message || 'Gagal membaca data'));
-      }
-    } catch (e) {
-      console.error(e);
-      alert(t.err + e.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = TEXT[lang].refresh;
-    }
-  }
-
-  function renderTable() {
-    const t = TEXT[lang];
-    const from = document.getElementById('filterFrom').value;
-    const to = document.getElementById('filterTo').value;
-    const ftype = document.getElementById('filterType').value;
-
-    let running = 0;
-    let totalIn = 0;
-    let totalOut = 0;
-    let count = 0;
-    const tbody = document.getElementById('txBody');
-    tbody.innerHTML = '';
-
-    allRows.forEach((r) => {
-      const nom = Number(r.nominal) || 0;
-      const masuk = r.jenis === 'MASUK' ? nom : 0;
-      const keluar = r.jenis === 'KELUAR' ? nom : 0;
-      running += (masuk - keluar);
-
-      if (from && r.tanggal < from) return;
-      if (to && r.tanggal > to) return;
-      if (ftype !== 'ALL' && r.jenis !== ftype) return;
-
-      count++;
-      totalIn += masuk;
-      totalOut += keluar;
-
-      const catLabel = CATEGORIES[r.kategori] ? CATEGORIES[r.kategori][lang] : r.kategori;
-      const typeBadge = r.jenis === 'MASUK'
-        ? `<span class="badge badge-in">${t.masuk}</span>`
-        : `<span class="badge badge-out">${t.keluar}</span>`;
-      const notaCell = r.linkNota
-        ? `<a class="nota-link" href="${r.linkNota}" target="_blank" rel="noopener">${t.viewNota}</a>`
-        : t.noNota;
-
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${count}</td>
-        <td>${r.tanggal}</td>
-        <td>${typeBadge}</td>
-        <td>${catLabel}</td>
-        <td>${r.uraian}${r.keterangan ? '<br><small style="color:#64748b">' + r.keterangan + '</small>' : ''}</td>
-        <td>${r.pihak}</td>
-        <td class="num">${masuk ? fmtRp(masuk) : '-'}</td>
-        <td class="num">${keluar ? fmtRp(keluar) : '-'}</td>
-        <td class="num"><strong>${fmtRp(running)}</strong></td>
-        <td>${notaCell}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    if (count === 0) {
-      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#64748b">${t.empty}</td></tr>`;
-    }
-
-    document.getElementById('kpiIn').textContent = fmtRp(totalIn);
-    document.getElementById('kpiOut').textContent = fmtRp(totalOut);
-    document.getElementById('kpiBal').textContent = fmtRp(totalIn - totalOut);
-    document.getElementById('kpiCnt').textContent = count;
-  }
-
-  async function submitTx(e) {
-    e.preventDefault();
-    const t = TEXT[lang];
-    const msg = document.getElementById('statusMsg');
-    const btn = document.getElementById('btnSubmit');
-    msg.textContent = t.saving;
-    btn.disabled = true;
-
-    try {
-      const payload = {
-        action: 'save',
-        pin: adminPin,
-        tanggal: document.getElementById('fDate').value,
-        jenis: document.getElementById('fType').value,
-        kategori: document.getElementById('fCat').value,
-        uraian: document.getElementById('fDesc').value,
-        pihak: document.getElementById('fParty').value,
-        nominal: document.getElementById('fAmount').value,
-        keterangan: document.getElementById('fNote').value,
-        imageBase64: currentImageBase64
-      };
-
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const json = await res.json();
-      if (json.status === 'ok') {
-        msg.textContent = t.saved;
-        document.getElementById('txForm').reset();
-        clearNota();
-        document.getElementById('fDate').valueAsDate = new Date();
-        await loadData();
-      } else {
-        msg.textContent = t.err + (json.message || 'Unknown error');
-      }
-    } catch (err) {
-      msg.textContent = t.err + err.message;
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
- async function checkSavedSession() {
-    const savedPin = sessionStorage.getItem('albarkah_pin');
-    if (!savedPin) return;
-    try {
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'verify_pin', pin: savedPin })
-      });
-      const json = await res.json();
-      if (json.status === 'ok') {
-        adminPin = savedPin;
-        document.getElementById('adminCard').classList.remove('hidden');
-        applyLang();
-      } else {
-        sessionStorage.removeItem('albarkah_pin');
-      }
-    } catch (e) {
-      sessionStorage.removeItem('albarkah_pin');
-    }
-  }
-
-  document.getElementById('fDate').valueAsDate = new Date();
-  applyLang();
-  loadData();
-  checkSavedSession();
 </script>
-</body>
-</html>
