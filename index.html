@@ -141,7 +141,6 @@
     </div>
   </header>
 
-  <!-- Ringkasan KPI -->
   <div class="grid-kpi">
     <div class="card kpi-card">
       <div class="kpi-label" id="t_kpi_in">Total Pemasukan</div>
@@ -161,7 +160,6 @@
     </div>
   </div>
 
-  <!-- Form Input Pengurus (Terkunci PIN) -->
   <div class="card no-print hidden" id="adminCard">
     <h3 style="margin-top:0" id="t_form_title">Input Transaksi Baru</h3>
     <form id="txForm" onsubmit="submitTx(event)">
@@ -209,7 +207,6 @@
     </form>
   </div>
 
-  <!-- Filter & Tabel Laporan -->
   <div class="card">
     <div class="filter-bar no-print">
       <div class="filter-inputs">
@@ -231,7 +228,6 @@
         </div>
       </div>
       <button class="btn-outline" onclick="loadData()" id="btnRefresh">🔄 Muat Ulang Data</button>
-      
     </div>
 
     <div class="table-wrap">
@@ -256,15 +252,14 @@
 
     <div class="print-only" style="margin-top:28px; text-align:end;">
       <p id="t_sign_city">Cianjur, .............................. 2026</p>
-      <p id="t_sign_role" style="margin-bottom:50px;">Pimpinan Ma'had Al-Barkah</p>
+      <p id="t_sign_role" style="margin-bottom:50px;">Pimpinan Pondok Pesantren Al-Barkah</p>
       <p><strong>Bagus Haziratul Qodsiyah, S.Pd., M.A.</strong></p>
     </div>
   </div>
 </div>
 
 <script>
-  // === TEMPEL URL GOOGLE APPS SCRIPT ANDA DI SINI ===
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxcoTkzWw8sqSwW-bq47FVipdBrD6ND-o6kmEQjDZ-m0DGICMQFuyzOs-wWjUW-q5yHeQ/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzOTOgROdEUxpu5AL6w6GJTyJimAlYYHK-6UQk4bkteFLdFKlYOBYK6pMx_SyfxSFzw/exec';
 
   let lang = 'id';
   let adminPin = sessionStorage.getItem('albarkah_pin') || '';
@@ -300,7 +295,7 @@
       thDate: "Tanggal", thType: "Jenis", thCat: "Kategori", thDesc: "Uraian",
       thParty: "Sumber/Penerima", thIn: "Pemasukan", thOut: "Pengeluaran", thBal: "Saldo", thNota: "Nota",
       viewNota: "Lihat Nota", noNota: "-",
-      signCity: "Cianjur, ..............................", signRole: "Pimpinan Pondok Pesantren Al-Barkah",
+      signCity: "Cianjur, .............................. 2026", signRole: "Pimpinan Pondok Pesantren Al-Barkah",
       askPin: "Masukkan PIN Pengurus:", saving: "Mengunggah data & foto nota...",
       saved: "✅ Tersimpan ke Google Sheets & Drive!", err: "❌ Gagal: ", empty: "Belum ada data."
     },
@@ -322,7 +317,7 @@
       thDate: "التاريخ", thType: "النوع", thCat: "الفئة", thDesc: "البيان",
       thParty: "المصدر/المستلم", thIn: "إيراد", thOut: "مصروف", thBal: "الرصيد", thNota: "الفاتورة",
       viewNota: "عرض الفاتورة", noNota: "-",
-      signCity: "تشانجور، ..............................", signRole: "مدير معهد البركة الإسلامي",
+      signCity: "تشانجور، .............................. 2026", signRole: "مدير معهد البركة الإسلامي",
       askPin: "أدخل رمز الإدارة (PIN):", saving: "جاري رفع البيانات والفاتورة...",
       saved: "✅ تم الحفظ في Google Sheets و Drive!", err: "❌ خطأ: ", empty: "لا توجد بيانات بعد."
     }
@@ -408,7 +403,7 @@
   }
 
   async function loadData() {
-    if (APPS_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbxcoTkzWw8sqSwW-bq47FVipdBrD6ND-o6kmEQjDZ-m0DGICMQFuyzOs-wWjUW-q5yHeQ/exec')) return;
+    if (APPS_SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbzOTOgROdEUxpu5AL6w6GJTyJimAlYYHK-6UQk4bkteFLdFKlYOBYK6pMx_SyfxSFzw/exec')) return;
     try {
       const res = await fetch(APPS_SCRIPT_URL);
       const json = await res.json();
@@ -550,7 +545,6 @@
     }
   }
 
-  // Inisialisasi awal
   document.getElementById('fDate').valueAsDate = new Date();
   if (adminPin) document.getElementById('adminCard').classList.remove('hidden');
   applyLang();
